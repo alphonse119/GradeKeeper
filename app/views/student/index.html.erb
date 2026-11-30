@@ -1,0 +1,34 @@
+<h1>Student Dashboard</h1>
+
+<p>Welcome, <%= current_user.name %>.</p>
+
+<h2>My Courses</h2>
+
+<table class="table table-bordered table-striped table-hover">
+  <tr class="table-dark">
+    <th>Course Code</th>
+    <th>Course Name</th>
+    <th>Semester</th>
+    <th>Overall Grade</th>
+    <th>Actions</th>
+  </tr>
+
+  <% @enrollments.each do |enrollment| %>
+    <tr>
+      <td><%= enrollment.course.code %></td>
+      <td><%= enrollment.course.name %></td>
+      <td><%= enrollment.course.semester %></td>
+      <td><%= enrollment.overall_grade %></td>
+
+      <td>
+        <%= link_to "View Grades", student_grades_path(enrollment),
+    class: "btn btn-primary btn-sm" %>
+      </td>
+    </tr>
+  <% end %>
+</table>
+
+<p>
+  <%= link_to "Welcome Page", root_path,
+    class: "btn btn-secondary" %>
+</p>

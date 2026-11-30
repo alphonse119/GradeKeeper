@@ -1,0 +1,28 @@
+<h1>Student Details</h1>
+
+<p>
+  <strong>Name:</strong>
+  <%= @student.name %>
+</p>
+
+<p>
+  <strong>Surname:</strong>
+  <%= @student.surname %>
+</p>
+
+<p>
+  <strong>Email:</strong>
+  <%= @student.email %>
+</p>
+
+<p>
+  <%= link_to "Edit Student", edit_student_path(@student) %>
+</p>
+
+<%= button_to "Delete Student", student_path(@student),
+    method: :delete,
+    form: { data: { turbo_confirm: "Are you sure?" } } %>
+
+<p>
+  <%= link_to "Back to Students", students_path %>
+</p>

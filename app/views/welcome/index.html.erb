@@ -1,0 +1,101 @@
+<h1>GradeKeeper</h1>
+
+<h2>University Grade Management System</h2>
+
+<p>Welcome to the university grade management system.</p>
+
+<h3>Available Courses</h3>
+
+<p>
+  <label for="semester">Select Semester:</label>
+
+  <select id="semester" class="form-select"
+          onchange="filterCourses()">
+
+    <option value="all">All Semesters</option>
+
+    <% @semesters.each do |semester| %>
+      <option value="<%= semester %>">
+        <%= semester %>
+      </option>
+    <% end %>
+
+  </select>
+</p>
+
+<table class="table table-bordered table-striped table-hover">
+  <tr class="table-dark">
+    <th>Course Code</th>
+    <th>Course Name</th>
+    <th>Semester</th>
+    <th>Enrolled Students</th>
+    <th>Class Roster</th>
+    <th>Statistics</th>
+  </tr>
+
+  <% @courses.each do |course| %>
+    <tr class="course-row" data-semester="<%= course.semester %>">
+
+      <td><%= course.code %></td>
+      <td><%= course.name %></td>
+      <td><%= course.semester %></td>
+      <td><%= course.enrollments.count %></td>
+
+      <td>
+        <%= link_to "View Roster",
+            course_enrollments_path(course),
+            class: "btn btn-primary btn-sm" %>
+      </td>
+
+      <td>
+        <% stats = course.statistics %>
+
+        <% if stats %>
+          <a href="#" class="btn btn-secondary btn-sm"
+             onclick="alert('Count: <%= stats[:count] %>\nMinimum: <%= stats[:min] %>\nMaximum: <%= stats[:max] %>\nMean: <%= stats[:mean] %>\nStandard Deviation: <%= stats[:deviation] %>'); return false;">
+            Statistics
+          </a>
+        <% else %>
+          <a href="#" class="btn btn-secondary btn-sm"
+             onclick="alert('No grades available'); return false;">
+            Statistics
+          </a>
+        <% end %>
+      </td>
+
+    </tr>
+  <% end %>
+</table>
+
+<% if current_user %>
+
+  <% if current_user.role == "instructor" %>
+    <p>
+      <%= link_to "Instructor Dashboard", instructor_path,
+          class: "btn btn-primary" %>
+    </p>
+
+  <% elsif current_user.role == "student" %>
+    <p>
+      <%= link_to "My Courses", student_dashboard_path,
+          class: "btn btn-primary" %>
+    </p>
+
+  <% end %>
+
+<% end %>
+
+<script>
+  function filterCourses() {
+    let semester = document.getElementById("semester").value;
+    let rows = document.querySelectorAll(".course-row");
+
+    rows.forEach(function(row) {
+      if (semester === "all" || row.dataset.semester === semester) {
+        row.style.display = "";
+      } else {
+        row.style.display = "none";
+      }
+    });
+  }
+</script>

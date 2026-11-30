@@ -1,0 +1,37 @@
+<% if @student.errors.any? %>
+  <ul style="color: red;">
+    <% @student.errors.full_messages.each do |message| %>
+      <li><%= message %></li>
+    <% end %>
+  </ul>
+<% end %>
+
+<%= form_with model: @student, url: form_url do |form| %>
+
+  <p>
+    <%= form.label :name %><br>
+    <%= form.text_field :name %>
+  </p>
+
+  <p>
+    <%= form.label :surname %><br>
+    <%= form.text_field :surname %>
+  </p>
+
+  <p>
+    <%= form.label :email %><br>
+    <%= form.email_field :email %>
+  </p>
+
+  <p>
+    <%= form.label :password %><br>
+    <%= form.password_field :password %>
+  </p>
+
+  <% if @student.persisted? %>
+    <p>Leave password blank to keep the current password.</p>
+  <% end %>
+
+  <%= form.submit button_text %>
+
+<% end %>

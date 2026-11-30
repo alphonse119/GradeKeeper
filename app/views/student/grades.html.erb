@@ -1,0 +1,29 @@
+<h1>My Grades</h1>
+
+<h2><%= @course.name %></h2>
+
+<p>Course Code: <%= @course.code %></p>
+<p>Semester: <%= @course.semester %></p>
+
+<table class="table table-bordered table-striped table-hover">
+  <tr class="table-dark">
+    <th>Assessment</th>
+    <th>Weight</th>
+    <th>Grade</th>
+  </tr>
+
+  <% @grades.each do |grade| %>
+    <tr>
+      <td><%= grade.assessment.title %></td>
+      <td><%= (grade.assessment.weight * 100).round(2) %>%</td>
+      <td><%= grade.grade %></td>
+    </tr>
+  <% end %>
+</table>
+
+<h3>Overall Grade: <%= @enrollment.overall_grade %></h3>
+
+<p>
+  <%= link_to "Back", student_dashboard_path,
+    class: "btn btn-secondary" %>
+</p>

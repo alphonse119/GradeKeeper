@@ -1,0 +1,32 @@
+<h1>Edit Grade</h1>
+
+<p>Student: <%= @enrollment.user.name %>
+            <%= @enrollment.user.surname %></p>
+
+<p>Assessment: <%= @grade.assessment.title %></p>
+
+<% if @grade.errors.any? %>
+  <ul style="color: red;">
+    <% @grade.errors.full_messages.each do |message| %>
+      <li><%= message %></li>
+    <% end %>
+  </ul>
+<% end %>
+
+<%= form_with model: @grade,
+    url: course_enrollment_grade_path(@course, @enrollment, @grade),
+    method: :patch do |form| %>
+
+  <p>
+    <%= form.label :grade %><br>
+    <%= form.number_field :grade, min: 0, max: 120, step: 1 %>
+  </p>
+
+  <%= form.submit "Save Changes" %>
+
+<% end %>
+
+<p>
+  <%= link_to "Back to Grades",
+      course_enrollment_grades_path(@course, @enrollment) %>
+</p>

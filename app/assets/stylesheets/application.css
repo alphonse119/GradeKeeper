@@ -1,0 +1,9 @@
+a:not(.btn) {
+  display: inline-block;
+  background-color: var(--bs-primary);
+  color: white;
+  padding: 6px 12px;
+  border-radius: 5px;
+  text-decoration: none;
+  margin: 3px;
+}

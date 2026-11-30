@@ -1,0 +1,41 @@
+<h1>Personal Information</h1>
+
+<% if @instructor.errors.any? %>
+  <ul style="color: red;">
+    <% @instructor.errors.full_messages.each do |message| %>
+      <li><%= message %></li>
+    <% end %>
+  </ul>
+<% end %>
+
+<%= form_with model: @instructor, url: profile_path, method: :patch do |form| %>
+
+  <p>
+    <%= form.label :name %><br>
+    <%= form.text_field :name %>
+  </p>
+
+  <p>
+    <%= form.label :surname %><br>
+    <%= form.text_field :surname %>
+  </p>
+
+  <p>
+    <%= form.label :email %><br>
+    <%= form.email_field :email %>
+  </p>
+
+  <p>
+    <%= form.label :password %><br>
+    <%= form.password_field :password %>
+  </p>
+
+  <p>Leave password blank to keep your current password.</p>
+
+  <%= form.submit "Save Changes" %>
+
+<% end %>
+
+<p>
+  <%= link_to "Back to Dashboard", instructor_path %>
+</p>

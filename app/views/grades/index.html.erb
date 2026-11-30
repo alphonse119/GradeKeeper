@@ -1,0 +1,75 @@
+<h1>Manage Grades</h1>
+
+<h2><%= @course.name %></h2>
+
+<p>
+  Student:
+  <%= @enrollment.user.name %>
+  <%= @enrollment.user.surname %>
+</p>
+
+<p style="color: green;"><%= notice %></p>
+
+<table class="table table-bordered table-striped table-hover">
+  <tr class="table-dark">
+    <th>Assessment</th>
+    <th>Weight</th>
+    <th>Grade</th>
+    <th>Actions</th>
+  </tr>
+
+  <% @grades.each do |grade| %>
+    <tr>
+      <td><%= grade.assessment.title %></td>
+      <td><%= (grade.assessment.weight * 100).round(2) %>%</td>
+      <td><%= grade.grade %></td>
+
+      <td>
+        <%= link_to "Edit",
+            edit_course_enrollment_grade_path(@course, @enrollment, grade) %>
+
+        <%= button_to "Delete",
+            course_enrollment_grade_path(@course, @enrollment, grade),
+            method: :delete,
+            form: { data: { turbo_confirm: "Are you sure?" } } %>
+      </td>
+    </tr>
+  <% end %>
+</table>
+
+<h3>Overall Grade: <%= @enrollment.overall_grade %></h3>
+
+<h3>Add Grade</h3>
+
+<% if @grade.errors.any? %>
+  <ul style="color: red;">
+    <% @grade.errors.full_messages.each do |message| %>
+      <li><%= message %></li>
+    <% end %>
+  </ul>
+<% end %>
+
+<%= form_with model: @grade,
+    url: course_enrollment_grades_path(@course, @enrollment) do |form| %>
+
+  <p>
+    <%= form.label :assessment_id, "Assessment" %><br>
+
+    <%= form.collection_select :assessment_id,
+        @assessments, :id, :title,
+        { prompt: "Select an assessment" } %>
+  </p>
+
+  <p>
+    <%= form.label :grade %><br>
+    <%= form.number_field :grade, min: 0, max: 120, step: 1 %>
+  </p>
+
+  <%= form.submit "Add Grade" %>
+
+<% end %>
+
+<p>
+  <%= link_to "Back to Class Roster",
+      course_enrollments_path(@course) %>
+</p>
