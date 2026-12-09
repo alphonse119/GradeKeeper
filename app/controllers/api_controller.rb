@@ -126,7 +126,7 @@ def semester_order(semester)
 
   year = parts[1].to_i
 
-  if parts[0] == "Spring"
+  if parts[0] == "Spr"
     return year * 2
   else
     return year * 2 + 1

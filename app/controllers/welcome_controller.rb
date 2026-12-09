@@ -5,18 +5,18 @@ class WelcomeController < ApplicationController
     if Date.current.month >= 8
       @semesters = [
         "Fall #{year}",
-        "Spring #{year}",
+        "Spr #{year}",
         "Fall #{year - 1}",
-        "Spring #{year - 1}",
+        "Spr #{year - 1}",
         "Fall #{year - 2}"
       ]
     else
       @semesters = [
-        "Spring #{year}",
+        "Spr #{year}",
         "Fall #{year - 1}",
-        "Spring #{year - 1}",
+        "Spr #{year - 1}",
         "Fall #{year - 2}",
-        "Spring #{year - 2}"
+        "Spr #{year - 2}"
       ]
     end
 
