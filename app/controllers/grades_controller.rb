@@ -1,6 +1,7 @@
 class GradesController < ApplicationController
   before_action :require_instructor
   before_action :set_enrollment
+  before_action :set_grade, only: [:edit, :update, :destroy]
 
   def index
     @grades = @enrollment.grades
@@ -20,31 +21,32 @@ class GradesController < ApplicationController
       render :index, status: :unprocessable_content
     end
   end
-def edit
-  @grade = @enrollment.grades.find(params[:id])
-end
 
-def update
-  @grade = @enrollment.grades.find(params[:id])
-
-  if @grade.update(grade_params)
-    redirect_to course_enrollment_grades_path(@course, @enrollment),
-                notice: "Grade successfully updated."
-  else
-    render :edit, status: :unprocessable_content
+  def edit
   end
-end
 
-def destroy
-  @grade = @enrollment.grades.find(params[:id])
-  @grade.destroy!
+  def update
+    if @grade.update(grade_params)
+      redirect_to course_enrollment_grades_path(@course, @enrollment),
+                  notice: "Grade successfully updated."
+    else
+      render :edit, status: :unprocessable_content
+    end
+  end
 
-  redirect_to course_enrollment_grades_path(@course, @enrollment),
-              notice: "Grade successfully deleted.",
-              status: :see_other
-end
+  def destroy
+    @grade.destroy!
+
+    redirect_to course_enrollment_grades_path(@course, @enrollment),
+                notice: "Grade successfully deleted.",
+                status: :see_other
+  end
 
   private
+
+  def set_grade
+    @grade = @enrollment.grades.find(params[:id])
+  end
 
   def set_enrollment
     @course = Course.find(params[:course_id])

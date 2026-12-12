@@ -5,9 +5,6 @@
 <p>Course Code: <%= @course.code %></p>
 <p>Semester: <%= @course.semester %></p>
 
-<p style="color: green;"><%= notice %></p>
-<p style="color: red;"><%= alert %></p>
-
 <h3>Enrolled Students</h3>
 
 <table class="table table-bordered table-striped table-hover">
@@ -20,18 +17,18 @@
 
   <% @enrollments.each do |enrollment| %>
     <tr>
-  <td><%= enrollment.user.name %></td>
-  <td><%= enrollment.user.surname %></td>
-  <td><%= enrollment.user.email %></td>
-  <td>
-    <%= link_to "Manage Grades",
-        course_enrollment_grades_path(@course, enrollment) %>
+      <td><%= enrollment.user.name %></td>
+      <td><%= enrollment.user.surname %></td>
+      <td><%= enrollment.user.email %></td>
+      <td>
+        <%= link_to "Manage Grades",
+            course_enrollment_grades_path(@course, enrollment) %>
 
-    <%= button_to "Remove",
-        course_enrollment_path(@course, enrollment),
-        method: :delete %>
-  </td>
-</tr>
+        <%= button_to "Remove",
+            course_enrollment_path(@course, enrollment),
+            method: :delete %>
+      </td>
+    </tr>
   <% end %>
 </table>
 

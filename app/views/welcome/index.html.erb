@@ -49,41 +49,18 @@
 
       <td>
         <% stats = course.statistics %>
-
         <% if stats %>
-          <a href="#" class="btn btn-secondary btn-sm"
-             onclick="alert('Count: <%= stats[:count] %>\nMinimum: <%= stats[:min] %>\nMaximum: <%= stats[:max] %>\nMean: <%= stats[:mean] %>\nStandard Deviation: <%= stats[:deviation] %>'); return false;">
-            Statistics
-          </a>
+          <% message = "Count: #{stats[:count]}\nMinimum: #{stats[:min]}\nMaximum: #{stats[:max]}\nMean: #{stats[:mean]}\nStandard Deviation: #{stats[:deviation]}" %>
         <% else %>
-          <a href="#" class="btn btn-secondary btn-sm"
-             onclick="alert('No grades available'); return false;">
-            Statistics
-          </a>
+          <% message = "No grades available" %>
         <% end %>
+        <%= link_to "Statistics", "#", class: "btn btn-secondary btn-sm",
+            data: { statistics: message }, onclick: "alert(this.dataset.statistics); return false;" %>
       </td>
 
     </tr>
   <% end %>
 </table>
-
-<% if current_user %>
-
-  <% if current_user.role == "instructor" %>
-    <p>
-      <%= link_to "Instructor Dashboard", instructor_path,
-          class: "btn btn-primary" %>
-    </p>
-
-  <% elsif current_user.role == "student" %>
-    <p>
-      <%= link_to "My Courses", student_dashboard_path,
-          class: "btn btn-primary" %>
-    </p>
-
-  <% end %>
-
-<% end %>
 
 <script>
   function filterCourses() {

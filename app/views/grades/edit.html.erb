@@ -5,13 +5,7 @@
 
 <p>Assessment: <%= @grade.assessment.title %></p>
 
-<% if @grade.errors.any? %>
-  <ul style="color: red;">
-    <% @grade.errors.full_messages.each do |message| %>
-      <li><%= message %></li>
-    <% end %>
-  </ul>
-<% end %>
+<%= render "shared/errors", record: @grade %>
 
 <%= form_with model: @grade,
     url: course_enrollment_grade_path(@course, @enrollment, @grade),

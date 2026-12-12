@@ -1,26 +1,12 @@
 <h1>Edit Assessment</h1>
 
-<% if @assessment.errors.any? %>
-  <ul style="color: red;">
-    <% @assessment.errors.full_messages.each do |message| %>
-      <li><%= message %></li>
-    <% end %>
-  </ul>
-<% end %>
+<%= render "shared/errors", record: @assessment %>
 
 <%= form_with model: @assessment,
     url: course_assessment_path(@course, @assessment),
     method: :patch do |form| %>
 
-  <p>
-    <%= form.label :title %><br>
-    <%= form.text_field :title %>
-  </p>
-
-  <p>
-    <%= form.label :weight %><br>
-    <%= form.number_field :weight, step: 0.01, min: 0, max: 1 %>
-  </p>
+  <%= render "fields", form: form %>
 
   <%= form.submit "Save Changes" %>
 

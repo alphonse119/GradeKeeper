@@ -1,11 +1,5 @@
 <h1>Login</h1>
 
-<% if flash[:alert] %>
-  <p style="color: red;">
-    <%= flash[:alert] %>
-  </p>
-<% end %>
-
 <%= form_with url: login_path, method: :post do |form| %>
 
   <p>
@@ -21,7 +15,3 @@
   <%= form.submit "Login" %>
 
 <% end %>
-
-<p>
-  <%= link_to "Back to welcome page", root_path %>
-</p>

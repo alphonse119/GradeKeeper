@@ -27,36 +27,38 @@
   </head>
 
   <body class="container py-4">
-  <header>
-  <% if current_user %>
+    <header>
+      <% user = current_user %>
+      <% if user %>
+        <p>
+          Logged as <%= user.role %>:
+          <%= user.name %> <%= user.surname %>
+        </p>
+        <%= button_to "Logout", logout_path, method: :delete %>
 
-    <p>
-      Logged as <%= current_user.role %>:
-      <%= current_user.name %>
-      <%= current_user.surname %>
-    </p>
+        <% if user.role == "instructor" && !current_page?(instructor_path) %>
+          <%= link_to "Dashboard", instructor_path, class: "btn btn-secondary" %>
+        <% elsif user.role == "student" && !current_page?(student_dashboard_path) %>
+          <%= link_to "My Courses", student_dashboard_path, class: "btn btn-secondary" %>
+        <% end %>
+      <% else %>
+        <p>Not logged in.</p>
+        <%= link_to "Login", login_path unless current_page?(login_path) %>
+      <% end %>
 
-    <%= button_to "Logout", logout_path, method: :delete %>
+      <% unless current_page?(root_path) || current_page?(welcome_path) %>
+        <%= link_to "Welcome Page", root_path, class: "btn btn-secondary" %>
+      <% end %>
+      <hr>
+    </header>
 
-  <% else %>
+    <% if notice.present? %>
+      <p class="text-success"><%= notice %></p>
+    <% end %>
+    <% if alert.present? %>
+      <p class="text-danger"><%= alert %></p>
+    <% end %>
 
-    <p>Not logged in.</p>
-
-    <%= link_to "Login", login_path %>
-
-  <% end %>
-
-  <hr>
-</header>
-<% if current_user %>
-  <% if current_user.role == "instructor" %>
-    <%= link_to "Dashboard", instructor_path,
-        class: "btn btn-secondary" %>
-  <% elsif current_user.role == "student" %>
-    <%= link_to "My Courses", student_dashboard_path,
-        class: "btn btn-secondary" %>
-  <% end %>
-<% end %>
     <%= yield %>
   </body>
 </html>

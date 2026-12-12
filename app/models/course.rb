@@ -3,15 +3,11 @@ class Course < ApplicationRecord
   has_many :students, through: :enrollments, source: :user
   has_many :assessments, dependent: :destroy
 
-  validates :code, presence: true
-  validates :code, uniqueness: true
-  validates :code, length: { in: 5..6 }
+  validates :code, presence: true, uniqueness: true, length: { in: 5..6 }
 
-  validates :name, presence: true
-  validates :name, length: { maximum: 50 }
+  validates :name, presence: true, length: { maximum: 50 }
 
-  validates :semester, presence: true
-  validates :semester, length: { maximum: 10 }
+  validates :semester, presence: true, length: { maximum: 10 }
 
   validates :catalog_data, length: { maximum: 500 }
 
@@ -24,18 +20,16 @@ class Course < ApplicationRecord
       end
     end
 
-    count = results.length
+    return nil if results.empty?
 
-    if count == 0
-      return nil
-    end
+    count = results.length
 
     mean = results.sum.to_f / count
 
     variance = 0
 
     results.each do |result|
-      variance = variance + (result - mean) ** 2
+      variance += (result - mean) ** 2
     end
 
     deviation = Math.sqrt(variance / count)

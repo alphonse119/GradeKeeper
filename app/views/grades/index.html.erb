@@ -8,8 +8,6 @@
   <%= @enrollment.user.surname %>
 </p>
 
-<p style="color: green;"><%= notice %></p>
-
 <table class="table table-bordered table-striped table-hover">
   <tr class="table-dark">
     <th>Assessment</th>
@@ -41,13 +39,7 @@
 
 <h3>Add Grade</h3>
 
-<% if @grade.errors.any? %>
-  <ul style="color: red;">
-    <% @grade.errors.full_messages.each do |message| %>
-      <li><%= message %></li>
-    <% end %>
-  </ul>
-<% end %>
+<%= render "shared/errors", record: @grade %>
 
 <%= form_with model: @grade,
     url: course_enrollment_grades_path(@course, @enrollment) do |form| %>

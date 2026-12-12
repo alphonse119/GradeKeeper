@@ -8,9 +8,7 @@ class StudentsController < ApplicationController
     respond_to do |format|
       format.html
       format.json do
-        render json: @students.as_json(
-          only: [:id, :name, :surname, :email]
-        )
+        render json: student_json(@students)
       end
     end
   end
@@ -19,9 +17,7 @@ class StudentsController < ApplicationController
     respond_to do |format|
       format.html
       format.json do
-        render json: @student.as_json(
-          only: [:id, :name, :surname, :email]
-        )
+        render json: student_json(@student)
       end
     end
   end
@@ -41,9 +37,7 @@ class StudentsController < ApplicationController
         end
 
         format.json do
-          render json: @student.as_json(
-            only: [:id, :name, :surname, :email]
-          ), status: :created
+          render json: student_json(@student), status: :created
         end
       else
         format.html { render :new, status: :unprocessable_content }
@@ -63,9 +57,7 @@ class StudentsController < ApplicationController
         end
 
         format.json do
-          render json: @student.as_json(
-            only: [:id, :name, :surname, :email]
-          )
+          render json: student_json(@student)
         end
       else
         format.html { render :edit, status: :unprocessable_content }
@@ -89,6 +81,10 @@ class StudentsController < ApplicationController
   end
 
   private
+
+  def student_json(records)
+    records.as_json(only: [:id, :name, :surname, :email])
+  end
 
   def set_student
     @student = User.where(role: "student").find(params[:id])

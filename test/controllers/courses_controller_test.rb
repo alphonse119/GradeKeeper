@@ -3,6 +3,8 @@ require "test_helper"
 class CoursesControllerTest < ActionDispatch::IntegrationTest
   setup do
     @course = courses(:one)
+    post login_path, params: { email: users(:one).email, password: "TestPass123" }
+    assert_redirected_to instructor_path
   end
 
   test "should get index" do
@@ -17,7 +19,7 @@ class CoursesControllerTest < ActionDispatch::IntegrationTest
 
   test "should create course" do
     assert_difference("Course.count") do
-      post courses_url, params: { course: { catalog_data: @course.catalog_data, code: @course.code, name: @course.name, semester: @course.semester } }
+      post courses_url, params: { course: { catalog_data: @course.catalog_data, code: "CS203", name: @course.name, semester: @course.semester } }
     end
 
     assert_redirected_to course_url(Course.last)

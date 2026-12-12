@@ -1,6 +1,7 @@
 class AssessmentsController < ApplicationController
   before_action :require_instructor
   before_action :set_course
+  before_action :set_assessment, only: [:edit, :update, :destroy]
 
   def index
     @assessments = @course.assessments
@@ -20,30 +21,30 @@ class AssessmentsController < ApplicationController
   end
 
   def destroy
-    assessment = @course.assessments.find(params[:id])
-    assessment.destroy!
+    @assessment.destroy!
 
     redirect_to course_assessments_path(@course),
                 notice: "Assessment successfully deleted.",
                 status: :see_other
   end
 
-def edit
-  @assessment = @course.assessments.find(params[:id])
-end
-
-def update
-  @assessment = @course.assessments.find(params[:id])
-
-  if @assessment.update(assessment_params)
-    redirect_to course_assessments_path(@course),
-                notice: "Assessment successfully updated."
-  else
-    render :edit, status: :unprocessable_content
+  def edit
   end
-end
+
+  def update
+    if @assessment.update(assessment_params)
+      redirect_to course_assessments_path(@course),
+                  notice: "Assessment successfully updated."
+    else
+      render :edit, status: :unprocessable_content
+    end
+  end
 
   private
+
+  def set_assessment
+    @assessment = @course.assessments.find(params[:id])
+  end
 
   def set_course
     @course = Course.find(params[:course_id])

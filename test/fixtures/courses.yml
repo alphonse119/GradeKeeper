@@ -1,13 +1,11 @@
-# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
-
 one:
-  code: MyString
-  name: MyString
-  semester: MyString
-  catalog_data: MyText
+  code: CS201
+  name: Programming
+  semester: <%= "Fall #{Date.current.year - 1}" %>
+  catalog_data: Programming basics
 
 two:
-  code: MyString
-  name: MyString
-  semester: MyString
-  catalog_data: MyText
+  code: CS202
+  name: Databases
+  semester: <%= "Spr #{Date.current.year}" %>
+  catalog_data: Database basics
